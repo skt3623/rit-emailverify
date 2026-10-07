@@ -10,16 +10,17 @@
     A Email Verification Bot for RIT Discord servers<br />
     <p align="center">
   <img alt="Static Badge" src="https://img.shields.io/badge/gitea-repo-blue%3Flogo%3Dgitea?logo=gitea&link=https%3A%2F%2Fgit.catgirlboobs.gay%2Fskt3623%2FEmailVerify">
-  <a href="https://github.com/lkaesberg/EmailVerify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/EmailVerify" alt="License"></a>
-  <a href="https://github.com/lkaesberg/EmailVerify/network/members"><img src="https://img.shields.io/github/forks/lkaesberg/EmailVerify?style=social" alt="GitHub forks"></a>
-  <a href="https://github.com/lkaesberg/EmailVerify/stargazers"><img src="https://img.shields.io/github/stars/lkaesberg/EmailVerify?style=social" alt="GitHub stars"></a>
+  <a href="https://git.catgirlboobs.gay.com/skt3623/EmailVerify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/EmailVerify" alt="License"></a>
+  <img alt="Gitea Last Commit" src="https://img.shields.io/gitea/last-commit/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
+  <img alt="Gitea Forks" src="https://img.shields.io/gitea/forks/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
+  <img alt="Gitea Stars" src="https://img.shields.io/gitea/stars/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
 </p>
     <p>
-    <a href="https://github.com/lkaesberg/EmailVerify/issues">Report Bug</a>
+    <a href="https://git.catgirlboobs.gay/skt3623/EmailVerify/issues">Report Bug</a>
     ·
-    <a href="https://github.com/lkaesberg/EmailVerify/issues">Request Feature</a>
+    <a href="https://git.catgirlboobs.gay/skt3623/EmailVerify/issues">Request Feature</a>
     </p>
-    <a href="https://getemailverified.com/">🌐 Website</a>
+    <a href="https://catgirlboobs.gay/projects.html/">🌐 Website</a>
   </p>
 
 ---
