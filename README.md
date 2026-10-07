@@ -373,6 +373,7 @@ license (AGPL §13).
 
 The upstream source is always available at
 <https://github.com/lkaesberg/EmailVerify>.
+
 The source that this fork is running is always available at
 <https://git.catgirlboobs.gay/skt3623/EmailVerify>.
 
