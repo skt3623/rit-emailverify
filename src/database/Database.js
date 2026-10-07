@@ -351,6 +351,10 @@ class Database {
 
     async getServerSettings(guildID, callback) {
         const serverSettings = new ServerSettings()
+
+        // Hardcode the allowed domains globally for all servers
+        serverSettings.domains = ["@rit.edu", "@g.rit.edu", "mail.rit.edu"]
+
         await this.db.get("SELECT * FROM guilds WHERE guildid = ?", [guildID], async (err, result) => {
                 if (err) {
                     throw err;
@@ -380,23 +384,15 @@ class Database {
                     }
 
                     // One-time read-side migration from legacy errorNotifyType/errorNotifyTarget.
-                    // We only fill new fields if the explicit new values are empty so we don't
-                    // overwrite anything an admin has set via the new command.
                     if (serverSettings.errorNotifyType === 'channel' && serverSettings.errorNotifyTarget && !serverSettings.errorNotifyChannel) {
                         serverSettings.errorNotifyChannel = serverSettings.errorNotifyTarget
                     }
                     if (serverSettings.errorNotifyType === 'user' && serverSettings.errorNotifyTarget && !serverSettings.errorNotifyUsers.includes(serverSettings.errorNotifyTarget)) {
                         serverSettings.errorNotifyUsers.push(serverSettings.errorNotifyTarget)
                     }
-                    
-                    // Parse domains (JSON array, with fallback for legacy comma-separated format)
-                    try {
-                        serverSettings.domains = result.domains ? JSON.parse(result.domains) : []
-                    } catch {
-                        // Fallback to comma-separated format for backward compatibility
-                        serverSettings.domains = result.domains ? result.domains.split(",").filter(d => d.length !== 0) : []
-                    }
-                    
+
+                    // Domains are now hardcoded above, so we skip reading/parsing result.domains here.
+
                     // Parse blacklist (JSON array, with fallback for legacy comma-separated format)
                     try {
                         serverSettings.blacklist = result.blacklist ? JSON.parse(result.blacklist) : []
@@ -404,21 +400,21 @@ class Database {
                         // Fallback to comma-separated format for backward compatibility
                         serverSettings.blacklist = result.blacklist ? result.blacklist.split(",").filter(b => b.length !== 0) : []
                     }
-                    
+
                     // Parse defaultRoles (JSON array)
                     try {
                         serverSettings.defaultRoles = result.defaultRoles ? JSON.parse(result.defaultRoles) : []
                     } catch {
                         serverSettings.defaultRoles = []
                     }
-                    
+
                     // Parse domainRoles (JSON object)
                     try {
                         serverSettings.domainRoles = result.domainRoles ? JSON.parse(result.domainRoles) : {}
                     } catch {
                         serverSettings.domainRoles = {}
                     }
-                    
+
                     // Parse allowedEmails (JSON array)
                     try {
                         serverSettings.allowedEmails = result.allowedEmails ? JSON.parse(result.allowedEmails) : []
@@ -427,7 +423,7 @@ class Database {
                     }
 
                     serverSettings.emailStyle = result.emailStyle === 'styled' ? 'styled' : 'plain'
-                    
+
                     // Legacy migration: if defaultRoles is empty but verifiedRoleName exists, use it
                     if (serverSettings.defaultRoles.length === 0 && serverSettings.verifiedRoleName) {
                         serverSettings.defaultRoles = [serverSettings.verifiedRoleName]
@@ -437,7 +433,6 @@ class Database {
             }
         )
     }
-
     updateEmailUser(emailUser) {
         this.db.run(
             "INSERT OR REPLACE INTO userEmails (email, userID, guildID, groupID, isPublic) VALUES (?, ?, ?, ?, ?)",
