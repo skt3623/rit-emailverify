@@ -67,7 +67,7 @@ This is useful for servers that want to restrict membership or roles to only use
 
 Use this link to invite the bot to your server:
 
-[![Invite Bot](https://img.shields.io/badge/Invite-EmailVerify%20Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white)]https://discord.com/oauth2/authorize?client_id=1543693280620052590)
+[![Invite Bot](https://img.shields.io/badge/Invite-EmailVerify%20Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/oauth2/authorize?client_id=1543693280620052590)
 
 ### Quick Setup
 
