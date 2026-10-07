@@ -614,7 +614,7 @@ bot.once('clientReady', async () => {
 
     bot.user.setActivity("/verify | Website", {
         type: "PLAYING",
-        url: "https://getemailverified.com"
+        url: "https://rit.edu"
     });
 
     // Operator notification: only fire from the primary shard to avoid N-per-restart spam.
@@ -668,7 +668,7 @@ bot.once('clientReady', async () => {
 
 setInterval(function () {
     bot.user.setActivity("/verify | Website", {
-        type: "PLAYING", url: "https://getemailverified.com"
+        type: "PLAYING", url: "https://rit.edu"
     })
 }, 3600000).unref();
 
