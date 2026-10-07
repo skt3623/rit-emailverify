@@ -5,11 +5,11 @@
 <br />
 <p align="center">
 <a><img src="images/emailbot.png" alt="EmailBot" width="128" height="128" title="EmailBot"></a>
-  <h3 align="center">Discord Email Verify</h3>
+  <h3 align="center">RIT Discord Email Verify</h3>
   <p align="center">
-    A powerful Email Verification Bot for Discord servers<br />
+    A Email Verification Bot for RIT Discord servers<br />
     <p align="center">
-  <a href="https://github.com/lkaesberg/EmailVerify/actions"><img src="https://github.com/lkaesberg/EmailVerify/actions/workflows/ci.yml/badge.svg" alt="Build Status"></a>
+  <img alt="Static Badge" src="https://img.shields.io/badge/gitea-repo-blue%3Flogo%3Dgitea?logo=gitea&link=https%3A%2F%2Fgit.catgirlboobs.gay%2Fskt3623%2FEmailVerify">
   <a href="https://github.com/lkaesberg/EmailVerify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/EmailVerify" alt="License"></a>
   <a href="https://github.com/lkaesberg/EmailVerify/network/members"><img src="https://img.shields.io/github/forks/lkaesberg/EmailVerify?style=social" alt="GitHub forks"></a>
   <a href="https://github.com/lkaesberg/EmailVerify/stargazers"><img src="https://img.shields.io/github/stars/lkaesberg/EmailVerify?style=social" alt="GitHub stars"></a>
