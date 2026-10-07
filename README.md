@@ -21,7 +21,6 @@
     </p>
     <a href="https://getemailverified.com/">🌐 Website</a>
   </p>
-</p>
 
 ---
 
