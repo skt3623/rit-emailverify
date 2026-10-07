@@ -50,15 +50,12 @@
 
 ## 📖 About
 
-This bot verifies that a Discord user owns an email address with a specific domain (e.g., verify `name@university.edu` emails). This is useful for servers that need to restrict access to verified members only, such as:
-
-- **University/College servers** - Verify students with `.edu` emails
-- **Company servers** - Verify employees with corporate emails
-- **Organization servers** - Verify members with organization emails
+This bot verifies that a Discord user owns an email address with the "@rit.edu", "@g.rit.edu" or "mail.rit.edu" domains.
+This is useful for servers that want to restrict membership or roles to only users who own a offical RIT email
 
 ### How it works:
 1. User clicks a verification button
-2. A popup asks for their email address
+2. A popup asks for their RIT email address
 3. A 6-digit verification code is sent to the email (with a **Resend code** button if it doesn't arrive)
 4. User enters the code to receive the verified role
 
@@ -70,23 +67,23 @@ This bot verifies that a Discord user owns an email address with a specific doma
 
 Use this link to invite the bot to your server:
 
-[![Invite Bot](https://img.shields.io/badge/Invite-EmailVerify%20Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/api/oauth2/authorize?client_id=895056197789564969&permissions=268553344&scope=bot%20applications.commands)
+[![Invite Bot](https://img.shields.io/badge/Invite-EmailVerify%20Bot-5865F2?style=for-the-badge&logo=discord&logoColor=white)]https://discord.com/oauth2/authorize?client_id=1543693280620052590)
 
 ### Quick Setup
 
-The fastest way: run **`/setup`** — a guided wizard that creates the verified role for you (or uses your existing roles), configures email domains, and posts the verification message. Then run `/testmail` to confirm email delivery.
+The fastest way: run **`/setup`** — a guided wizard that creates the verified role for you (or uses your existing roles), and posts the verification message. Then run `/testmail` to confirm email delivery.
 
 Prefer manual setup?
 
 1. **Invite the bot** using the link above
 2. **Add a default role**: `/role add @Verified` (given to all verified users)
-3. **Add allowed domains**: `/domain add @university.edu` (use `@*.edu` for all .edu domains)
-4. **Create a verification button**: `/button #verification-channel "Click to Verify"`
-5. Done! Users can now verify themselves
+3**Create a verification button**: `/button #verification-channel "Click to Verify"`
+4. Done! Users can now verify themselves
 
 ### Advanced: Domain-Specific Roles
 
 You can assign different roles based on which email domain the user verifies with:
+**This is currently irrelevant as this is bot is only targeted at RIT email domains**
 
 ```
 /domainrole add domain:@staff.company.com role:@Staff
@@ -116,8 +113,8 @@ Users will receive their domain-specific roles **plus** any default roles you've
 | `/role unverified [role]` | Set or view the optional role for unverified members |
 
 ### 🎭 Domain-Specific Roles
-
 Assign different roles based on email domain:
+**This is currently irrelevant as this is bot is only targeted at RIT email domains**
 
 | Command | Description |
 |---------|-------------|
@@ -129,6 +126,7 @@ Assign different roles based on email domain:
 > 💡 **Example:** `/domainrole add @*.edu @Student` gives the Student role to anyone with a .edu email
 
 ### 📧 Domain Management
+**This is currently irrelevant as this is bot is only targeted at RIT email domains**
 
 | Command | Description |
 |---------|-------------|
@@ -200,7 +198,9 @@ The EmailBot role **must be higher** in the role hierarchy than the verified and
 
 If you want to self-host the bot, you have two options: **Docker** (recommended) or **Manual Installation**.
 
-> 💖 **Enjoying the bot?** If you find this project useful, please consider [buying me a pizza](https://www.buymeacoffee.com/sral12486) to support ongoing development!
+> 💖 **Enjoying the bot?** If you find this project useful, please consider [buying me a blahj](https://buymeacoffee.com/sadiearctig) to support ongoing development!
+If you want to support the original developer, consider [buying him a pizza](https://www.buymeacoffee.com/sral12486)!
+
 
 ### Docker (Recommended)
 
@@ -232,30 +232,27 @@ Add your configuration:
 
 #### 3. Create docker-compose.yml
 ```yaml
-version: '3'
+networks:
+  npm_default:
+    external: true
+
 services:
   emailverify:
-    image: ghcr.io/lkaesberg/emailverify:latest
+    build: https://git.catgirlboobs.gay/skt3623/EmailVerify.git#main
     ports:
       - 8181:8181
     volumes:
       - ./config:/usr/app/config
     restart: always
+    networks:
+      - npm_default
+    extra_hosts:
+      - "host:docker port"
 ```
 
 #### 4. Start the bot
 ```bash
 docker-compose up -d
-```
-
-#### Docker CLI Alternative
-```bash
-docker run -d \
-  --name emailverify \
-  -p 8181:8181 \
-  -v $(pwd)/config:/usr/app/config \
-  --restart always \
-  ghcr.io/lkaesberg/emailverify:latest
 ```
 
 ---
@@ -266,7 +263,7 @@ docker run -d \
 
 #### 1. Clone the repository
 ```bash
-git clone https://github.com/lkaesberg/EmailVerify.git
+git clone https://git.catgirlboobs.gay/skt3623/EmailVerify.git
 cd EmailVerify
 ```
 
@@ -328,6 +325,7 @@ README — decides what most installs actually grant. Set:
 **Bot → Privileged Gateway Intents.** Enable **Server Members Intent**; the bot uses
 `GuildMembers` to assign roles on join.
 
+---
 Commands are registered **globally** at startup — one API call for the whole application,
 not one per server — so nothing needs registering per guild.
 
@@ -339,8 +337,11 @@ Type `email` in the console to see debugging messages for email errors.
 
 ## 👥 Contributors
 
-### Developer
+### Original Developer
 - **Lars Kaesberg** - [GitHub](https://github.com/lkaesberg)
+
+### Fork-er and modifer
+- **S. Katelyn** - [Website](https://catgirlboobs.gay)
 
 ### Translators
 | Language | Contributor |
@@ -372,17 +373,12 @@ license (AGPL §13).
 
 The upstream source is always available at
 <https://github.com/lkaesberg/EmailVerify>.
+The source that this fork is running is always available at
+<https://git.catgirlboobs.gay/skt3623/EmailVerify>.
 
 ---
 
-## 💖 Support the Project
-
-If you're self-hosting this bot and find it useful, please consider supporting the development! Your contribution helps keep the project maintained and improved.
-
-[![Buy Me A Pizza](https://img.buymeacoffee.com/button-api/?text=Support%20this%20project!&emoji=%F0%9F%8D%95&slug=sral12486&button_colour=FFDD00&font_colour=000000&font_family=Cookie&outline_colour=000000&coffee_colour=ffffff)](https://www.buymeacoffee.com/sral12486)
-
----
 
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/lkaesberg">Lars Kaesberg</a>
+  Forked and modified with 💜 by <a href="https://catgirlboobs.gay/">S. Katelyn</a>
 </p>
