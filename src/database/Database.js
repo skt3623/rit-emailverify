@@ -51,7 +51,7 @@ class Database {
         })
         this.runMigration(6, () => {
             this.db.run("ALTER TABLE guilds ADD blacklist TEXT DEFAULT ''")
-            })
+        })
         this.runMigration(7, () => {
             this.db.run("ALTER TABLE guilds ADD errorNotifyType TEXT DEFAULT 'owner'")
             this.db.run("ALTER TABLE guilds ADD errorNotifyTarget TEXT DEFAULT ''")
@@ -101,7 +101,7 @@ class Database {
                             domainsJson = JSON.stringify(domainsArray)
                         }
                     }
-                    
+
                     // Convert blacklist from comma-separated to JSON
                     let blacklistJson = '[]'
                     if (result.blacklist && result.blacklist.length > 0) {
@@ -115,8 +115,8 @@ class Database {
                             blacklistJson = JSON.stringify(blacklistArray)
                         }
                     }
-                    
-                    this.db.run("UPDATE guilds SET domains = ?, blacklist = ? WHERE guildid = ?", 
+
+                    this.db.run("UPDATE guilds SET domains = ?, blacklist = ? WHERE guildid = ?",
                         [domainsJson, blacklistJson, result.guildid])
                 }
             })
@@ -351,10 +351,6 @@ class Database {
 
     async getServerSettings(guildID, callback) {
         const serverSettings = new ServerSettings()
-
-        // Hardcode the allowed domains globally for all servers
-        serverSettings.domains = ["@rit.edu", "@g.rit.edu", "mail.rit.edu"]
-
         await this.db.get("SELECT * FROM guilds WHERE guildid = ?", [guildID], async (err, result) => {
                 if (err) {
                     throw err;
@@ -384,6 +380,8 @@ class Database {
                     }
 
                     // One-time read-side migration from legacy errorNotifyType/errorNotifyTarget.
+                    // We only fill new fields if the explicit new values are empty so we don't
+                    // overwrite anything an admin has set via the new command.
                     if (serverSettings.errorNotifyType === 'channel' && serverSettings.errorNotifyTarget && !serverSettings.errorNotifyChannel) {
                         serverSettings.errorNotifyChannel = serverSettings.errorNotifyTarget
                     }
@@ -391,7 +389,13 @@ class Database {
                         serverSettings.errorNotifyUsers.push(serverSettings.errorNotifyTarget)
                     }
 
-                    // Domains are now hardcoded above, so we skip reading/parsing result.domains here.
+                    // Parse domains (JSON array, with fallback for legacy comma-separated format)
+                    try {
+                        serverSettings.domains = result.domains ? JSON.parse(result.domains) : []
+                    } catch {
+                        // Fallback to comma-separated format for backward compatibility
+                        serverSettings.domains = result.domains ? result.domains.split(",").filter(d => d.length !== 0) : []
+                    }
 
                     // Parse blacklist (JSON array, with fallback for legacy comma-separated format)
                     try {
@@ -433,6 +437,7 @@ class Database {
             }
         )
     }
+
     updateEmailUser(emailUser) {
         this.db.run(
             "INSERT OR REPLACE INTO userEmails (email, userID, guildID, groupID, isPublic) VALUES (?, ?, ?, ?, ?)",
@@ -1370,5 +1375,3 @@ class Database {
 const database = new Database()
 
 module.exports = database
-
-
