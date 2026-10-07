@@ -198,7 +198,7 @@ The EmailBot role **must be higher** in the role hierarchy than the verified and
 
 If you want to self-host the bot, you have two options: **Docker** (recommended) or **Manual Installation**.
 
-> 💖 **Enjoying the bot?** If you find this project useful, please consider [buying me a blahj](https://buymeacoffee.com/sadiearctig) to support ongoing development!
+> 💖 **Enjoying the bot?** If you find this project useful, please consider [buying me a blahaj](https://buymeacoffee.com/sadiearctig) to support ongoing development!
 If you want to support the original developer, consider [buying him a pizza](https://www.buymeacoffee.com/sral12486)!
 
 
