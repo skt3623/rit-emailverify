@@ -6,8 +6,6 @@ services:
     volumes:
       - ./config:/usr/app/config
     restart: always
-    networks:
-      - npm_default
     extra_hosts:
       - "mail.catgirlboobs.gay:172.17.0.1"
 
