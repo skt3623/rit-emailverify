@@ -26,3 +26,5 @@ mkdocs.yml
 hooks
 .playwright-mcp
 .idea
+
+.env
