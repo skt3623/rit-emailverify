@@ -8,21 +8,7 @@
   <h3 align="center">RIT Discord Email Verify</h3>
   <p align="center">
     A Email Verification Bot for RIT Discord servers<br />
-    <p align="center">
-  <img alt="Static Badge" src="https://img.shields.io/badge/gitea-repo-blue%3Flogo%3Dgitea?logo=gitea&link=https%3A%2F%2Fgit.catgirlboobs.gay%2Fskt3623%2FEmailVerify">
-  <a href="https://git.catgirlboobs.gay.com/skt3623/EmailVerify/blob/main/LICENSE"><img src="https://img.shields.io/github/license/lkaesberg/EmailVerify" alt="License"></a>
-  <img alt="Gitea Last Commit" src="https://img.shields.io/gitea/last-commit/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
-  <img alt="Gitea Forks" src="https://img.shields.io/gitea/forks/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
-  <img alt="Gitea Stars" src="https://img.shields.io/gitea/stars/skt3623/EmailVerify?gitea_url=https%3A%2F%2Fgit.catgirlboobs.gay">
-</p>
-    <p>
-    <a href="https://git.catgirlboobs.gay/skt3623/EmailVerify/issues">Report Bug</a>
-    ·
-    <a href="https://git.catgirlboobs.gay/skt3623/EmailVerify/issues">Request Feature</a>
-    </p>
     <a href="https://catgirlboobs.gay/projects.html/">🌐 Website</a>
-  </p>
-
 ---
 
 <!-- TABLE OF CONTENTS -->
