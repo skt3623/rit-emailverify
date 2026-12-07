@@ -9,7 +9,7 @@
   <p align="center">
     A Email Verification Bot for RIT Discord servers<br />
     <a href="https://catgirlboobs.gay/projects.html/">🌐 Website</a>
----
+<br>---
 
 <!-- TABLE OF CONTENTS -->
 <details open="open">
