@@ -4,7 +4,6 @@
 FROM node:22
 
 LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
-LABEL org.opencontainers.image.source="https://git.catgirlboobs.gay/skt3623/EmailVerify"
 
 WORKDIR /usr/app/
 

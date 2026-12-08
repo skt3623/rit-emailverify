@@ -1,37 +1,13 @@
 services:
   emailverify:
-    build: https://git.catgirlboobs.gay/skt3623/EmailVerify.git#main
+    image: ghcr.io/skt3623/emailverify:latest
+    container_name: emailverify
+    restart: unless-stopped
+    labels:
+      - "com.centurylinklabs.watchtower.enable=true"
     ports:
-      - 8181:8181
+      - "8181:8181"
     volumes:
       - ./config:/usr/app/config
-    restart: always
     extra_hosts:
       - "mail.catgirlboobs.gay:172.17.0.1"
-
-  rverify-git-sync:
-    image: alpine/git:latest
-    container_name: rit-email-verify-git-sync
-    working_dir: /repo
-    entrypoint: ["/bin/sh", "-c"]
-    volumes:
-      - .:/repo
-      - /var/run/docker.sock:/var/run/docker.sock
-    command:
-      - |
-        apk add --no-cache docker-cli docker-cli-compose
-        git config --global --add safe.directory /repo
-        while true; do
-          BEFORE=$(git rev-parse HEAD)
-          if git pull --ff-only; then
-            AFTER=$(git rev-parse HEAD)
-            if [ "$$BEFORE" != "$$AFTER" ]; then
-              echo "New commit ($$AFTER). Rebuilding rit mail verification..."
-              docker compose -p emailverify up -d --build --no-deps emailverify
-            fi
-          fi
-          sleep 300
-        done
-
-volumes:
-  app_data:
